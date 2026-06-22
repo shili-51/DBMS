@@ -1,0 +1,22 @@
+Transaction - collection of queries that are treated as single unit of work.
+
+Atomic transaction is a transaction which will roll back all the queries if there is a failure in execution of a single query or more queries.
+
+Atomicity - If a transaction has 100 queries either all the 100 queries should be successful or none of them should take the effect. 
+If there is a failure or database gets crashed before the changes of the current transaction are committed, Atomicity says that all the changes made by this transaction should be rolled back to last committed stage.
+
+
+Isolation - 
+
+Dirty Read : There are 2 parallel transactions 
+Transaction 1 reads a quantity modified by Transaction 2 before Transaction 2 commits. 
+This is a dirty read because the value read is uncommitted and may later be rolled back.
+
+Non-Repeatable Read : This occurs when in one transaction you read the same row again but you get different values on each read for this row. 
+This happens because after the first read another transaction updated and commited the values in this row between 2 reads of first transaction.
+
+A phantom read occurs when a transaction executes the same query twice and gets a different set of rows because another transaction inserted, deleted, or updated rows that now match (or no longer match) the query's condition.
+The key difference from a non-repeatable read is:
+
+Non-repeatable read: the same row's values change.
+Phantom read: the number of rows returned by a query changes.
